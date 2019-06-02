@@ -32,11 +32,19 @@ SimpleFS is a journaling file system written in C++ for didactic purposes. It is
 ## Filesystem functions summary
 |            Function                |       Description      |
 |            --------                |       -----------      |
-|  `static void debug(Disk *disk);`  | Prints debugging information for given disk |
-| `static bool format(Disk *disk);` | Clears current data and initializes filesystem for given disk |
-| `bool mount(Disk *disk);` | Loads filesystem into main memory |
-| `bool umount(Disk *disk);` | Writes everything to disk and clears main memory |
-| `bool    remove(size_t inumber);` | Deletes an i-node |
-| `ssize_t stat(size_t inumber);` | Prints i-node information |
-| `ssize_t read(size_t inumber, char *data, size_t length, size_t offset);` | Reads data from filesystem into *data |
-| `ssize_t write(size_t inumber, char *data, size_t length, size_t offset);` | Writes data to disk |
+|  `static void debug(Disk *disk)`  | Prints debugging information for given disk |
+| `static bool format(Disk *disk) | Clears current data and initializes filesystem for given disk |
+| `bool mount(Disk *disk)` | Loads filesystem into main memory |
+| `bool umount(Disk *disk)` | Writes everything to disk and clears main memory |
+| `bool    remove(size_t inumber)` | Deletes an i-node |
+| `ssize_t stat(size_t inumber)` | Prints i-node information |
+| `ssize_t read(size_t inumber, char *data, size_t length, size_t offset)` | Reads data from disk |
+| `ssize_t write(size_t inumber, char *data, size_t length, size_t offset)` | Writes data to disk |
+
+## Disk emulator functions summary
+|                    Function                   |                Description             |
+| `void open(const char *path, size_t nblocks)` | Open and initialize a new disk image |
+| `void mount()` | Increment mounts |
+| `void unmount()` | Decrement mounts |
+| `void read(int blocknum, void *data)` | Read data at block `blocknum` into `*data` |
+| `void write(int blocknum, void *data)` | Write data at block `blocknum` from `*data` |
