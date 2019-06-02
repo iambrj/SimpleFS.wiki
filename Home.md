@@ -43,6 +43,7 @@ SimpleFS is a journaling file system written in C++ for didactic purposes. It is
 
 ## Disk emulator functions summary
 |                    Function                   |                Description             |
+|                    -----------                |                  --------              |
 | `void open(const char *path, size_t nblocks)` | Open and initialize a new disk image |
 | `void mount()` | Increment mounts |
 | `void unmount()` | Decrement mounts |
