@@ -28,3 +28,15 @@ SimpleFS is a journaling file system written in C++ for didactic purposes. It is
 |    Valid    |    Size    | Direct[0] | Direct[1] | Direct[2] | Direct[3] | Direct[4] | Indirect |
 |    -----    |    ----    | --------- | --------- | --------- | --------- | --------- | -------- |
 |    4 bytes  |   4 bytes  |  4 bytes  |  4 bytes  |  4 bytes  |  4 bytes  |  4 bytes  |  4 bytes |
+
+## Filesystem functions summary
+|            Function                |       Description      |
+|            --------                |       -----------      |
+|  `static void debug(Disk *disk);`  | Prints debugging information for given disk |
+| `static bool format(Disk *disk);` | Clears current data and initializes filesystem for given disk |
+| `bool mount(Disk *disk);` | Loads filesystem into main memory |
+| `bool umount(Disk *disk);` | Writes everything to disk and clears main memory |
+| `bool    remove(size_t inumber);` | Deletes an i-node |
+| `ssize_t stat(size_t inumber);` | Prints i-node information |
+| `ssize_t read(size_t inumber, char *data, size_t length, size_t offset);` | Reads data from filesystem into *data |
+| `ssize_t write(size_t inumber, char *data, size_t length, size_t offset);` | Writes data to disk |
